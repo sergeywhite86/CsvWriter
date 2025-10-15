@@ -8,17 +8,33 @@ group = 'org.sergey_white'
 version = '1.0-SNAPSHOT'
 description = 'CSV Writer Library - библиотека для записи объектов в CSV формат'
 
-publishing {
-     publications {
-         maven(MavenPublication) {
-             groupId = project.group
-             artifactId = 'csv-writer-library'
-             version = project.version
+compileJava {
+    options.encoding = 'UTF-8'
+}
 
-             from components.java
-         }
-     }
- }
+compileTestJava {
+    options.encoding = 'UTF-8'
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = project.group
+            artifactId = 'csv-writer-library'
+            version = project.version
+
+            from components.java
+        }
+    }
+
+
+    repositories {
+        maven {
+            name = 'mavenRepo'
+            url = layout.buildDirectory.dir('repos/maven')
+        }
+    }
+}
 
 repositories {
     mavenCentral()
